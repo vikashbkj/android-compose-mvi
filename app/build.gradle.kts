@@ -53,4 +53,8 @@ dependencies {
     androidTestImplementation(libs.androidx.ui.test.junit4)
     debugImplementation(libs.androidx.ui.tooling)
     debugImplementation(libs.androidx.ui.test.manifest)
+
+    implementation(libs.square.retrofit2)
+    implementation(libs.square.retrofit2.converter)
+    implementation(libs.square.okhttp3.logging.interceptor)
 }

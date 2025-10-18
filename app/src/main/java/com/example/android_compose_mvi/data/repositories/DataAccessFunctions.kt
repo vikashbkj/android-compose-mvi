@@ -59,7 +59,7 @@ suspend fun <T> dataGetter(
     getNetworkDataFunction: suspend () -> T,
     getMemCacheDataFunction: suspend () -> T,
     getDiskDataFunction: suspend () -> T,
-    postDataFunction: suspend () -> Unit = {}
+    postDataFunction: suspend (T) -> Unit = {}
 ): T {
     return if (preferCache) {
         tryMemCacheThenDiskThenNetwork(
@@ -82,7 +82,7 @@ suspend fun <T> tryMemCacheThenDiskThenNetwork(
     memCacheGetter: suspend () -> T,
     diskGetter: suspend () -> T,
     networkGetter: suspend () -> T,
-    postDataFunction: suspend () -> Unit
+    postDataFunction: suspend (T) -> Unit
 ): T {
     return try {
         memCacheGetter.invoke()
@@ -91,7 +91,7 @@ suspend fun <T> tryMemCacheThenDiskThenNetwork(
             diskGetter.invoke()
         } catch (e: DataNotAvailableException) {
             networkGetter.invoke().also {
-                postDataFunction.invoke()
+                postDataFunction.invoke(it)
             }
         }
     }
@@ -101,11 +101,11 @@ suspend fun <T> tryNetworkThenMemCacheThenDisk(
     memCacheGetter: suspend () -> T,
     diskGetter: suspend () -> T,
     networkGetter: suspend () -> T,
-    postDataFunction: suspend () -> Unit
+    postDataFunction: suspend (T) -> Unit
 ): T {
     return try {
         networkGetter.invoke().also {
-            postDataFunction.invoke()
+            postDataFunction.invoke(it)
         }
     } catch (e: Exception) {
         if (ExceptionUtils.isNetworkError(e)) {
