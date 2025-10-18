@@ -1,0 +1,53 @@
+*.iml
+.gradle
+/local.properties
+/.idea/caches
+/.idea/libraries
+/.idea/modules.xml
+/.idea/workspace.xml
+/.idea/navEditor.xml
+/.idea/assetWizardSettings.xml
+.DS_Store
+/build
+/captures
+.externalNativeBuild
+.cxx
+
+# Gradle
+.gradle/
+build/
+**/build/
+
+# Local configuration (SDK path, keystore, etc.)
+local.properties
+
+# IntelliJ / Android Studio
+.idea/
+
+# OS-specific files
+Thumbs.db
+
+# Native build
+.cxx/
+externalNativeBuild/
+
+# Captures (Screenshots, recordings)
+captures/
+
+# Firebase / Google services keys (optional - keep only if needed)
+# google-services.json
+
+# Generated files from Compose / previews
+.idea/assetWizardSettings.xml
+.idea/navEditor.xml
+.idea/caches/
+.idea/libraries/
+.idea/modules.xml
+.idea/workspace.xml
+
+# Log files
+*.log
+
+# Keystore files (Only ignore if you store release keystore locally)
+# *.jks
+# *.keystore
