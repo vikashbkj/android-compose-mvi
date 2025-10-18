@@ -1,4 +1,4 @@
-package com.example.android_compose_mvi.ui.theme
+package com.example.android_compose_mvi.presentation.theme
 
 import android.os.Build
 import androidx.compose.foundation.isSystemInDarkTheme
