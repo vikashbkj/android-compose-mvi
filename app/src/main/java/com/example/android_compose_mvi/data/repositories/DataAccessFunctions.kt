@@ -10,7 +10,7 @@ suspend fun <T> dataGetter(
     preferCache: Boolean,
     getNetworkDataFunction: suspend () -> T,
     getMemCacheDataFunction: suspend () -> T,
-    postDataFunction: suspend () -> Unit = {}
+    postDataFunction: suspend (T) -> Unit = {}
 ): T {
     return if (preferCache) {
         tryCacheThenNetwork(getMemCacheDataFunction, getNetworkDataFunction, postDataFunction)
@@ -22,13 +22,13 @@ suspend fun <T> dataGetter(
 suspend fun <T> tryCacheThenNetwork(
     cacheGetter: suspend () -> T,
     networkGetter: suspend () -> T,
-    postDataFunction: suspend () -> Unit
+    postDataFunction: suspend (T) -> Unit
 ): T {
     return try {
         cacheGetter.invoke()
     } catch (e: DataNotAvailableException) {
         networkGetter.invoke().also {
-            postDataFunction.invoke()
+            postDataFunction.invoke(it)
         }
     }
 }
@@ -36,11 +36,11 @@ suspend fun <T> tryCacheThenNetwork(
 suspend fun <T> tryNetworkThenCache(
     cacheGetter: suspend () -> T,
     networkGetter: suspend () -> T,
-    postDataFunction: suspend () -> Unit
+    postDataFunction: suspend (T) -> Unit
 ): T {
     return try {
         networkGetter.invoke().also {
-            postDataFunction.invoke()
+            postDataFunction.invoke(it)
         }
     } catch (e: Exception) {
         if (ExceptionUtils.isNetworkError(e)) {

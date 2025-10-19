@@ -19,15 +19,11 @@ class UserRepositoryImpl @Inject constructor(
             getMemCacheDataFunction = {
                 cacheDataSource.getUserList("")
             },
-            getDiskDataFunction = {
-                localDataSource.getUserList("")
-            },
             getNetworkDataFunction = {
                 networkDataSource.getUserList("")
             },
             postDataFunction = {
                 cacheDataSource.setUserList("", it)
-                localDataSource.setUserList("", it)
             })
     }
 }
