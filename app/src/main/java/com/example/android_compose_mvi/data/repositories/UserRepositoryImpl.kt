@@ -5,8 +5,9 @@ import com.example.android_compose_mvi.data.datasources.cache.UserCacheDataSourc
 import com.example.android_compose_mvi.data.datasources.local.UserLocalDataSource
 import com.example.android_compose_mvi.data.datasources.remote.UserNetworkDataSource
 import com.example.android_compose_mvi.domain.IUserRepository
+import javax.inject.Inject
 
-class IUserRepositoryImpl(
+class UserRepositoryImpl @Inject constructor(
     private val cacheDataSource: UserCacheDataSource,
     private val localDataSource: UserLocalDataSource,
     private val networkDataSource: UserNetworkDataSource

@@ -2,6 +2,7 @@ plugins {
     alias(libs.plugins.android.application)
     alias(libs.plugins.kotlin.android)
     alias(libs.plugins.kotlin.compose)
+    alias(libs.plugins.ksp)
 }
 
 android {
@@ -16,6 +17,13 @@ android {
         versionName = "1.0"
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
+    }
+
+    packagingOptions {
+        resources {
+            excludes += "/META-INF/{AL2.0,LGPL2.1}" // Good practice to exclude license files
+            excludes += "META-INF/versions/9/OSGI-INF/MANIFEST.MF" // The specific fix
+        }
     }
 
     buildTypes {
@@ -57,4 +65,6 @@ dependencies {
     implementation(libs.square.retrofit2)
     implementation(libs.square.retrofit2.converter)
     implementation(libs.square.okhttp3.logging.interceptor)
+    implementation(libs.google.dagger2)
+    ksp(libs.google.dagger2.compiler)
 }

@@ -5,8 +5,9 @@ import com.example.android_compose_mvi.data.models.UserItem
 import com.example.android_compose_mvi.data.datasources.GetUserDataSource
 import com.example.android_compose_mvi.data.datasources.SetUserDataSource
 import java.util.concurrent.ConcurrentHashMap
+import javax.inject.Inject
 
-class UserCacheDataSource : GetUserDataSource, SetUserDataSource {
+class UserCacheDataSource @Inject constructor(): GetUserDataSource, SetUserDataSource {
 
     private val userItemsCache = ConcurrentHashMap<String, List<UserItem>>()
     private var hasUserItems: Boolean = false

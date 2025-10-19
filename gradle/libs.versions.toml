@@ -1,5 +1,7 @@
 [versions]
-agp = "8.11.2"
+
+agp = "8.11.0"
+ksp = "2.2.20-2.0.4"
 kotlin = "2.2.20"
 coreKtx = "1.17.0"
 junit = "4.13.2"
@@ -10,6 +12,7 @@ activityCompose = "1.11.0"
 composeBom = "2025.10.00"
 retrofitVersion = "3.0.0"
 loggingInterceptorVersion = "5.2.1"
+dagger2Version = "2.57.2"
 
 [libraries]
 androidx-core-ktx = { group = "androidx.core", name = "core-ktx", version.ref = "coreKtx" }
@@ -29,9 +32,11 @@ androidx-material3 = { group = "androidx.compose.material3", name = "material3" 
 square-retrofit2 = { group = "com.squareup.retrofit2", name = "retrofit", version.ref = "retrofitVersion" }
 square-retrofit2-converter = { group = "com.squareup.retrofit2", name = "converter-gson", version.ref = "retrofitVersion" }
 square-okhttp3-logging-interceptor = { group = "com.squareup.okhttp3", name = "logging-interceptor", version.ref = "loggingInterceptorVersion" }
+google-dagger2 = { group = "com.google.dagger", name = "dagger", version.ref = "dagger2Version" }
+google-dagger2-compiler = { group = "com.google.dagger", name = "dagger-compiler", version.ref = "dagger2Version" }
 
 [plugins]
 android-application = { id = "com.android.application", version.ref = "agp" }
 kotlin-android = { id = "org.jetbrains.kotlin.android", version.ref = "kotlin" }
 kotlin-compose = { id = "org.jetbrains.kotlin.plugin.compose", version.ref = "kotlin" }
-
+ksp = { id = "com.google.devtools.ksp", version.ref = "ksp" }
