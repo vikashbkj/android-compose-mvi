@@ -67,4 +67,6 @@ dependencies {
     implementation(libs.square.okhttp3.logging.interceptor)
     implementation(libs.google.dagger2)
     ksp(libs.google.dagger2.compiler)
+    implementation(libs.androidx.livedata)
+    implementation(libs.androidx.compose.navigation)
 }

@@ -1,16 +1,34 @@
 package com.example.android_compose_mvi.presentation.ui.features.user
 
-import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import com.example.android_compose_mvi.presentation.ui.features.user.Users.ViewState
+import com.example.android_compose_mvi.presentation.ui.features.user.Users.Intent
+import com.example.android_compose_mvi.presentation.ui.features.user.Users.UsersScreenNavigation
+import com.example.android_compose_mvi.presentation.ui.features.user.Users.ViewState.Companion.INITIAL
 import com.example.android_compose_mvi.domain.usecase.GetUserInformation
+import com.example.android_compose_mvi.mvi.ReactiveComposeViewModel
 import kotlinx.coroutines.launch
 import javax.inject.Inject
 
-class UsersViewModel @Inject constructor(private val getUserInformation: GetUserInformation) : ViewModel() {
+class UsersViewModel @Inject constructor(private val getUserInformation: GetUserInformation) :
+    ReactiveComposeViewModel<ViewState, Intent, UsersScreenNavigation>(INITIAL) {
+
+    override fun process(intent: Intent, state: ViewState) {
+        when(intent) {
+            is Intent.OnLoad -> {}
+            is Intent.OnNextButtonClicked -> onNextButtonClicked()
+        }
+    }
 
     fun getUsers() {
         viewModelScope.launch {
             getUserInformation.getUsers(true)
+        }
+    }
+
+    private fun onNextButtonClicked() {
+        viewModelScope.launch {
+            navigate(UsersScreenNavigation)
         }
     }
 }
