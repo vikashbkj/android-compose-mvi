@@ -3,6 +3,7 @@ plugins {
     alias(libs.plugins.kotlin.android)
     alias(libs.plugins.kotlin.compose)
     alias(libs.plugins.ksp)
+    kotlin("plugin.serialization") version "2.2.20"
 }
 
 android {
@@ -69,4 +70,5 @@ dependencies {
     ksp(libs.google.dagger2.compiler)
     implementation(libs.androidx.livedata)
     implementation(libs.androidx.compose.navigation)
+    implementation(libs.kotlinx.serialization)
 }

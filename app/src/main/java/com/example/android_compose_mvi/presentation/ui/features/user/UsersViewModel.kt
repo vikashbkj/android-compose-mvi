@@ -14,13 +14,13 @@ class UsersViewModel @Inject constructor(private val getUserInformation: GetUser
     ReactiveComposeViewModel<ViewState, Intent, UsersScreenNavigation>(INITIAL) {
 
     override fun process(intent: Intent, state: ViewState) {
-        when(intent) {
-            is Intent.OnLoad -> {}
+        when (intent) {
+            is Intent.OnLoad -> onLoad()
             is Intent.OnNextButtonClicked -> onNextButtonClicked()
         }
     }
 
-    fun getUsers() {
+    private fun onLoad() {
         viewModelScope.launch {
             getUserInformation.getUsers(true)
         }

@@ -15,6 +15,7 @@ retrofitVersion = "3.0.0"
 loggingInterceptorVersion = "5.2.1"
 dagger2Version = "2.57.2"
 androidxLiveDataVersion = "2.9.4"
+kotlinxSerializationVersion = "1.9.0"
 
 [libraries]
 androidx-core-ktx = { group = "androidx.core", name = "core-ktx", version.ref = "coreKtx" }
@@ -38,6 +39,7 @@ square-okhttp3-logging-interceptor = { group = "com.squareup.okhttp3", name = "l
 google-dagger2 = { group = "com.google.dagger", name = "dagger", version.ref = "dagger2Version" }
 google-dagger2-compiler = { group = "com.google.dagger", name = "dagger-compiler", version.ref = "dagger2Version" }
 androidx-livedata = { group = "androidx.lifecycle", name = "lifecycle-livedata-ktx", version.ref = "androidxLiveDataVersion" }
+kotlinx-serialization = { group = "org.jetbrains.kotlinx", name = "kotlinx-serialization-json", version.ref = "kotlinxSerializationVersion" }
 
 [plugins]
 android-application = { id = "com.android.application", version.ref = "agp" }
