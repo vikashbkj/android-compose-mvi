@@ -12,6 +12,6 @@ class GetUserInformation @Inject constructor(private val userRepository: IUserRe
 
     suspend fun getUsers(preferCache: Boolean): List<UserInfo> {
         val userItems = userRepository.getUsers(preferCache = preferCache)
-        return userItems.map { UserInfo(name = it.name, email = it.email, phone = it.phone) }
+        return userItems.map { UserInfo(id = it.id, name = it.name, email = it.email, phone = it.phone) }
     }
 }

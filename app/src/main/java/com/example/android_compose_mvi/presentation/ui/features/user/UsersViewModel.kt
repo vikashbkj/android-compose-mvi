@@ -22,7 +22,9 @@ class UsersViewModel @Inject constructor(private val getUserInformation: GetUser
 
     private fun onLoad() {
         viewModelScope.launch {
-            getUserInformation.getUsers(true)
+           val userList = getUserInformation.getUsers(true)
+            val stateCopy = state.copy(userList = userList)
+            state = stateCopy
         }
     }
 
